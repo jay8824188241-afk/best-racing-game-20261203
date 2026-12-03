@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Ridge GP — top-down grand prix racing</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1410; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .touchpad { position: fixed; bottom: 14px; display: none; gap: 10px; z-index: 5; }
+  .touchpad.left { left: 14px; } .touchpad.right { right: 14px; }
+  .touchpad button {
+    width: 62px; height: 62px; border-radius: 50%; border: 2px solid rgba(255,255,255,.55);
+    background: rgba(10,18,14,.55); color: #fff; font: 700 22px system-ui, sans-serif;
+  }
+  body.touch .touchpad { display: flex; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Neon Ridge GP: drive the teal car around the Ridge circuit for three laps against five rivals. Arrow keys or WASD steer, space drifts, R restarts."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<div class="touchpad left"><button id="btn-left" aria-label="Steer left">&#9664;</button><button id="btn-right" aria-label="Steer right">&#9654;</button></div>
+<div class="touchpad right"><button id="btn-brake" aria-label="Brake">&#9660;</button><button id="btn-gas" aria-label="Accelerate">&#9650;</button></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
